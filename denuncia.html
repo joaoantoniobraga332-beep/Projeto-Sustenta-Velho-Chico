@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sustenta Velho Chico | Denúncia ambiental</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <video class="background-video" autoplay muted loop playsinline>
+    <source src="assets/videodenuncias.mp4" type="video/mp4">
+  </video>
+<header class="site-header">
+   <a class="brand" href="index.html">
+      <img
+        class="brand-logo"
+        src="assets/logoooooooooo(1).png"
+        alt="Logo Sustenta Velho Chico"
+      >
+    </a>
+  <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+  <nav class="nav" id="site-navigation">
+      <a href="index.html">Início</a>
+      <a href="conteudos.html">Conteúdos</a>
+      <a class="active" href="denuncia.html">Denúncia Ambiental</a>
+      <a href="pontos-coleta.html">Pontos de Coleta</a>
+      <a href="admin.html">Quadro de Denúncias</a>
+      <a href="governo.html" aria-current="page">
+        Origem do Projeto
+      </a>
+    </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <h1>Denuncia Ambiental! (丿>ロ<)丿 ┤</h1>
+  </section>
+
+  <section class="form-layout">
+    <aside class="info-panel">
+      <span class="info-icon">🌱</span>
+      <h2>Não poupe detalhes! <br> ( ͡≖ ͜ʖ ͡≖)</h2>
+      <p>Descreva o problema com o máximo de detalhes possível. Seu relato será armazenado neste protótipo para acompanhamento administrativo.</p>
+      <ul>
+        <li>Informe a região ou bairro.</li>
+        <li>Explique o que está acontecendo.</li>
+        <li>Se possível, informe um ponto de referência.</li>
+      </ul>
+    </aside>
+
+    <form id="denunciaForm" class="modern-form">
+      <div class="form-row">
+        <label>Nome
+          <input name="nome" type="text" placeholder="Seu nome" required>
+        </label>
+        <label>E-mail
+          <input name="email" type="email" placeholder="voce@email.com" required>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Cidade
+          <select name="cidade" required>
+            <option value="">Selecione</option>
+            <option>Petrolina</option>
+            <option>Juazeiro</option>
+            <option>Outra</option>
+          </select>
+        </label>
+        <label>Região / bairro
+          <input name="regiao" type="text" placeholder="Ex.: Centro" required>
+        </label>
+      </div>
+      <label>Tipo de problema
+        <select name="tipo" required>
+          <option value="">Selecione</option>
+          <option>Descarte irregular de resíduos</option>
+          <option>Poluição da água</option>
+          <option>Queimada</option>
+          <option>Falta de coleta</option>
+          <option>Outro</option>
+        </select>
+      </label>
+      <label>Descrição da denúncia
+        <textarea name="descricao" rows="7" placeholder="Descreva o problema..." required></textarea>
+      </label>
+      <label>Link de uma foto ou evidência (opcional)
+        <input name="evidencia" type="url" placeholder="https://...">
+      </label>
+      <button class="btn btn-primary" type="submit">Enviar denúncia</button>
+      <p id="denunciaMensagem" class="form-message"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div><strong>Sustenta Velho Chico</strong><p>Educação, informação e sustentabilidade no Vale do São Francisco.</p></div>
+  <div><strong>Nossos contatos</strong><p>✉ contato@sustentavelhochico.com<br>☎ (87) 00000-0000</p></div>
+  <div><strong>Navegação</strong><p><a href="index.html">Início</a> · <a href="conteudos.html">Conteúdos</a> · <a href="pontos-coleta.html">Coleta</a></p></div>
+  <div class="copyright">© 2026 Sustenta Velho Chico. Todos os direitos reservados.</div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/denuncia.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sustenta Velho Chico | Pontos de coleta</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <video class="background-video" autoplay muted loop playsinline>
+    <source src="assets/videopontosdecoleta.mp4" type="video/mp4">
+  </video>
+<header class="site-header">
+   <a class="brand" href="index.html">
+      <img
+        class="brand-logo"
+        src="assets/logoooooooooo(1).png"
+        alt="Logo Sustenta Velho Chico"
+      >
+    </a>
+  <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+  <nav class="nav" id="site-navigation">
+      <a href="index.html">Início</a>
+      <a href="conteudos.html">Conteúdos</a>
+      <a href="denuncia.html">Denúncia Ambiental</a>
+      <a class="active" href="pontos-coleta.html">Pontos de Coleta</a>
+      <a href="admin.html">Quadro de Denúncias</a>
+      <a href="governo.html" aria-current="page">
+        Origem do Projeto
+      </a>
+    </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <h1>Temos Pontos de Coleta! ⌒▽⌒</h1>
+  </section>
+
+  <section class="map-section">
+      <div class="map-intro">
+    <h2>Tá mais perto do que você imagina! (*・∀-)☆</h2>
+    <p>
+      Tem vários (vários mesmo!) locais na sua cidade que você nem sabia que eram pontos de coleta. Agora não tem mais desculpa! :)
+    </p>
+  </div>
+
+  <!-- Pesquisa e localização -->
+  <div class="map-search-bar">
+    <input
+      type="search"
+      id="buscar-ponto"
+      placeholder="Pesquisar nome, bairro ou endereço..."
+      aria-label="Pesquisar pontos de coleta"
+    >
+
+    <button id="minha-localizacao" type="button">
+      ߉ Perto de mim 
+    </button>
+  </div>
+
+  <!-- Filtro por cidade -->
+  <div class="city-filter">
+    <label for="filtro-cidade">Cidade:</label>
+    <select id="filtro-cidade">
+      <option value="Todas">Todas as cidades</option>
+      <option value="Petrolina">Petrolina</option>
+      <option value="Juazeiro">Juazeiro</option>
+    </select>
+  </div>
+
+  <div class="map-toolbar">
+    <button class="filter-btn active" data-filter="Todos">
+      Todos
+    </button>
+
+    <button class="filter-btn" data-filter="Recicláveis">
+      Recicláveis
+    </button>
+
+    <button class="filter-btn" data-filter="Eletrônicos">
+      Eletrônicos
+    </button>
+
+    <button class="filter-btn" data-filter="Pilhas e baterias">
+      Pilhas e baterias
+    </button>
+
+    <button class="filter-btn" data-filter="Óleo de cozinha">
+      Óleo de cozinha
+    </button>
+  </div>
+
+  <div class="map-results">
+    <p id="contador-pontos" aria-live="polite"></p>
+    <button id="limpar-filtros" type="button">
+      Limpar filtros
+    </button>
+  </div>
+
+  <p id="map-status" role="status" aria-live="polite"></p>
+
+  <div id="map" aria-label="Mapa de pontos de coleta"></div>
+
+  <div class="collection-list">
+    <h2>Locais disponíveis ❛ᴗ❛</h2>
+    <p>
+      Clique em um estabelecimento para visualizar
+      sua localização e informações.
+    </p>
+
+    <div id="legend" class="legend"></div>
+  </div>
+
+  <div class="disposal-guide">
+    <section class="recycling-guide">
+
+  <div class="recycling-intro">
+    <h2>Cada resíduo tem sua cor! (ﾉ◕ヮ◕)ﾉ</h2>
+    <p>Azul, vermelho, verde, amarelo e marrom... essas você já conhece, né? (Pelo amor de Deus) Mas e se eu te contar que existem outras 5 cores?</p>
+  </div>
+
+  <div class="recycling-grid">
+
+    <article class="recycling-card" style="--bin-color: #2878d0;">
+      <div class="bin-icon">♻</div>
+      <h3>Azul</h3>
+      <h4>Papel e papelão</h4>
+      <p>Jornais, revistas, cadernos, folhas e caixas de papelão.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #dc4040;">
+      <div class="bin-icon">♻</div>
+      <h3>Vermelho</h3>
+      <h4>Plásticos</h4>
+      <p>Garrafas PET, sacolas, embalagens e potes de margarina.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #299e55;">
+      <div class="bin-icon">♻</div>
+      <h3>Verde</h3>
+      <h4>Vidros</h4>
+      <p>Garrafas, potes e frascos de vidro.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #ebc333;">
+      <div class="bin-icon">♻</div>
+      <h3>Amarelo</h3>
+      <h4>Metais</h4>
+      <p>Latas de alumínio, tampinhas, pregos e arames.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #93603b;">
+      <div class="bin-icon">♻</div>
+      <h3>Marrom</h3>
+      <h4>Resíduos orgânicos</h4>
+      <p>Restos de alimentos, cascas de frutas, verduras e folhas.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #222222;">
+      <div class="bin-icon">♻</div>
+      <h3>Preto</h3>
+      <h4>Madeira</h4>
+      <p>Sobras de madeira, serragem e pequenos móveis.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #ed872d;">
+      <div class="bin-icon">!</div>
+      <h3>Laranja</h3>
+      <h4>Resíduos perigosos</h4>
+      <p>Pilhas, baterias, solventes e produtos químicos.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #f0f0f0;">
+      <div class="bin-icon dark-symbol">+</div>
+      <h3>Branco</h3>
+      <h4>Resíduos de saúde</h4>
+      <p>Materiais contaminados e resíduos de serviços de saúde.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #8851bb;">
+      <div class="bin-icon">☢</div>
+      <h3>Roxo</h3>
+      <h4>Resíduos radioativos</h4>
+      <p>Materiais radioativos provenientes de atividades especializadas.</p>
+    </article>
+
+    <article class="recycling-card" style="--bin-color: #92979c;">
+      <div class="bin-icon">✕</div>
+      <h3>Cinza</h3>
+      <h4>Resíduos não recicláveis</h4>
+      <p>Papel higiênico, absorventes e guardanapos sujos.</p>
+    </article>
+
+  </div>
+
+  <p class="recycling-note">
+    Atenção: resíduos perigosos, de saúde e radioativos
+    exigem procedimentos específicos de descarte.
+    Procure pontos de coleta autorizados.
+  </p>
+
+</section>
+  </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div><strong>Sustenta Velho Chico</strong><p>Educação, informação e sustentabilidade no Vale do São Francisco.</p></div>
+  <div><strong>Nossos contatos</strong><p>✉ contato@sustentavelhochico.com<br>☎ (87) 00000-0000</p></div>
+  <div><strong>Navegação</strong><p><a href="index.html">Início</a> · <a href="conteudos.html">Conteúdos</a> · <a href="denuncia.html">Denúncias</a></p></div>
+  <div class="copyright">© 2026 Sustenta Velho Chico. Todos os direitos reservados.</div>
+</footer>
+<script src="js/main.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/mapa.js"></script>
+</body>
+</html>

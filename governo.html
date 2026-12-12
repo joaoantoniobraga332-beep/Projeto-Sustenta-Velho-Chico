@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nossas Raízes | Sustenta Velho Chico</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* =========================================
+       NOSSAS RAÍZES
+       Complemento visual da página institucional
+       ========================================= */
+
+    .roots-page {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 30px 5% 85px;
+    }
+
+    .roots-page p {
+      line-height: 1.8;
+    }
+
+    .roots-intro {
+      max-width: 850px;
+      margin-bottom: 55px;
+    }
+
+    .roots-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: #b5d1a9;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .roots-intro h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .roots-intro p {
+      font-size: 16px;
+      color: #d6e2d5;
+    }
+
+    .roots-divider {
+      height: 1px;
+      border: 0;
+      margin: 45px 0;
+      background: rgba(190, 214, 186, 0.20);
+    }
+
+    /* ORIGEM DO PROJETO */
+
+    .origin-section {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .origin-section h2 {
+      margin-bottom: 18px;
+    }
+
+    .origin-identity {
+      padding: 35px 28px;
+      border-radius: 16px;
+      text-align: center;
+      background: rgba(30, 65, 43, 0.88);
+      border: 1px solid rgba(190, 214, 186, 0.20);
+    }
+
+    .origin-identity img {
+      display: block;
+      width: min(200px, 85%);
+      height: auto;
+      margin: 0 auto 22px;
+      object-fit: contain;
+    }
+
+    .origin-identity strong {
+      display: block;
+      color: #f1f4ee;
+      font-size: 19px;
+    }
+
+    .origin-identity span {
+      display: block;
+      margin-top: 9px;
+      color: #c5d6c6;
+      font-size: 13px;
+    }
+
+    /* CAMINHO DO PROJETO */
+
+    .roots-heading {
+      max-width: 800px;
+      margin-bottom: 25px;
+    }
+
+    .roots-heading h2 {
+      margin-bottom: 12px;
+    }
+
+    .roots-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .roots-step {
+      padding: 25px;
+      background: rgba(18, 46, 30, 0.90);
+      border: 1px solid rgba(190, 214, 186, 0.18);
+      border-radius: 13px;
+    }
+
+    .roots-step-number {
+      display: block;
+      margin-bottom: 16px;
+      color: #b5d1a9;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .roots-step h3 {
+      margin-bottom: 12px;
+      font-size: 19px;
+    }
+
+    .roots-step p {
+      margin: 0;
+      font-size: 14px;
+      color: #c9d5c9;
+    }
+
+    /* PROJETOS AMBIENTAIS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .environment-project {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+
+      border-radius: 14px;
+      background: rgba(20, 48, 33, 0.94);
+      border: 1px solid rgba(190, 214, 186, 0.20);
+
+      transition: border-color 0.2s ease;
+    }
+
+    .environment-project:hover {
+      border-color: rgba(181, 209, 169, 0.5);
+    }
+
+    .project-type {
+      display: inline-block;
+      margin-bottom: 15px;
+
+      color: #b5d1a9;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .environment-project h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .environment-project p {
+      flex: 1;
+      font-size: 14px;
+      color: #c9d5c9;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 8px;
+
+      margin-top: 22px;
+      padding-bottom: 5px;
+
+      color: #b5d1a9;
+      font-size: 14px;
+      font-weight: 700;
+
+      border-bottom: 1px solid rgba(181, 209, 169, 0.4);
+      transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+      color: #f1f4ee;
+    }
+
+    .project-pending {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #dbc99e;
+    }
+
+    /* CONEXÃO COM O MAPA */
+
+    .roots-connection {
+      margin-top: 55px;
+      padding: clamp(28px, 5vw, 48px);
+
+      border-radius: 17px;
+      border: 1px solid rgba(190, 214, 186, 0.25);
+
+      background: linear-gradient(
+        125deg,
+        rgba(41, 93, 58, 0.95),
+        rgba(13, 39, 25, 0.97)
+      );
+    }
+
+    .roots-connection h2 {
+      max-width: 680px;
+      font-size: clamp(27px, 3.5vw, 39px);
+    }
+
+    .roots-connection p {
+      max-width: 750px;
+      margin-bottom: 25px;
+      color: #e1e9dd;
+    }
+
+    .roots-connection .btn {
+      display: inline-flex;
+    }
+
+    .roots-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #b5c7b7;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 850px) {
+      .origin-section {
+        grid-template-columns: 1fr;
+      }
+
+      .roots-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .roots-page {
+        padding: 20px 6% 65px;
+      }
+
+      .roots-intro {
+        margin-bottom: 35px;
+      }
+
+      .roots-divider {
+        margin: 35px 0;
+      }
+
+      .origin-identity {
+        padding: 25px;
+      }
+
+      .environment-project {
+        padding: 22px;
+      }
+
+      .roots-connection {
+        margin-top: 35px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- VÍDEO DE FUNDO -->
+  <video class="background-video" autoplay muted loop playsinline>
+    <source src="assets/videogoverno.mp4" type="video/mp4">
+  </video>
+
+  <!-- CABEÇALHO -->
+  <header class="site-header">
+
+    <a class="brand" href="index.html">
+      <img
+        class="brand-logo"
+        src="assets/logoooooooooo(1).png"
+        alt="Logo Sustenta Velho Chico"
+      >
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+    >
+      ☰
+    </button>
+
+    <nav class="nav" id="site-navigation">
+      <a href="index.html">Início</a>
+      <a href="conteudos.html">Conteúdos</a>
+      <a href="denuncia.html">Denúncia Ambiental</a>
+      <a href="pontos-coleta.html">Pontos de Coleta</a>
+      <a href="admin.html">Quadro de Denúncias</a>
+      <a class="active" href="governo.html" aria-current="page">
+        Origem do Projeto
+      </a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- TÍTULO DA PÁGINA -->
+    <section class="page-hero">
+      <h1>Como tudo começou! (￣▽￣)ノ</h1>
+      <p>
+        Como conversar com uma geração online sobre sustentabilidade? ⊙.☉
+      </p>
+    </section>
+
+    <div class="roots-page">
+
+      <!-- APRESENTAÇÃO -->
+      <section class="roots-intro">
+
+        <h2>
+          Pra contextualizar...
+        </h2>
+
+        <p>
+          O Sustenta Velho Chico nasceu como um recurso web
+          desenvolvido por estudantes do curso Técnico em
+          Informática do Instituto Federal de Educação,
+          Ciência e Tecnologia do Sertão Pernambucano
+          (IFSertãoPE), Campus Petrolina, durante a
+          disciplina de Projeto Integrador III, responsável pela professora Maria Isabela de Souza
+        </p>
+
+        <p>
+          Nosso objetivo desde o início do desenvolvimento foi aproximar um público a atitudes um pouco mais sustentáveis em um mundo que precisa de ajuda.
+        </p>
+
+      </section>
+
+      <hr class="roots-divider">
+
+      <!-- RELAÇÃO COM O IFSERTÃOPE -->
+      <section class="origin-section">
+
+        <div>
+
+          <h2>Do IFSertãoPE para o Velho Chico.</h2>
+
+          <p>
+            Foi no Campus Petrolina do IFSertãoPE que
+            encontramos o espaço para transformar
+            conhecimentos de informática em uma proposta
+            voltada à sustentabilidade.
+          </p>
+
+          <p>
+            A partir das atividades de Projeto Integrador III,
+            desenvolvemos o Sustenta Velho Chico com a
+            intenção de unir programação, informação
+            e responsabilidade socioambiental.
+          </p>
+
+          <p>
+            Mais do que uma atividade acadêmica, a plataforma
+            representa uma oportunidade de colocar em prática
+            o que aprendemos e contribuir com a comunidade
+            em que estamos inseridos.
+          </p>
+        </div>
+
+        <div class="origin-identity">
+
+          <img
+            src="assets/logoooooooooo(1).png"
+            alt="Identidade visual do Sustenta Velho Chico"
+          >
+
+          <strong>Sustenta Velho Chico</strong>
+
+          <span>
+            Projeto Integrador III
+            <br>
+            Técnico em Informática
+            <br>
+            IFSertãoPE — Campus Petrolina
+          </span>
+
+        </div>
+
+      </section>
+
+      <hr class="roots-divider">
+
+      <!-- INICIATIVAS DE SUSTENTABILIDADE -->
+      <section>
+
+        <div class="roots-heading">
+
+          <h2>Iniciativas que fazem a diferença.</h2>
+
+          <p>
+            A preocupação com o meio ambiente também está
+            presente em iniciativas de pesquisa e extensão
+            relacionadas ao IFSertãoPE.
+          </p>
+
+          <p>
+            Conheça algumas ações que ajudam a promover
+            a educação ambiental, o reaproveitamento de
+            materiais e a responsabilidade socioambiental.
+          </p>
+
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- ESCOLA VERDE -->
+          <article class="environment-project">
+
+            <span class="project-type">
+              Educação ambiental e extensão
+            </span>
+
+            <h3>Programa Escola Verde</h3>
+
+            <p>
+           O Programa Escola Verde (PEV) é uma iniciativa de educação ambiental e promoção da sustentabilidade, desenvolvida no Vale do São Francisco e presente no IF Sertão-PE, Campus Petrolina. O projeto busca conscientizar a comunidade sobre a preservação do meio ambiente, promovendo oficinas, palestras, campanhas educativas, coleta seletiva, reciclagem, arborização e desenvolvimento de hortas.
+            </p>
+
+            <p>
+             Além das atividades educativas, o programa atua como ponto de coleta de resíduos recicláveis e materiais reutilizáveis, recebendo livros, papéis, vidros, pilhas, baterias e outros materiais. A coleta é realizada por meio de bags distribuídas pelo campus, incentivando a separação e o descarte adequado dos resíduos. Dessa forma, o Escola Verde fortalece a participação da comunidade acadêmica e estimula a adoção de hábitos mais sustentáveis.
+            </p>
+
+          </article>
+
+          <!-- RESÍDUOS ELETRÔNICOS -->
+      
+          <!-- PECADE -->
+          <article class="environment-project">
+
+            <span class="project-type">
+              Iniciativa a documentar
+            </span>
+
+            <h3>PECADE</h3>
+
+            <p>
+             O PECADE é um projeto de extensão do IF Sertão-PE voltado à arrecadação, coleta, acondicionamento, triagem e destinação adequada de resíduos eletrônicos no município de Petrolina-PE. A iniciativa busca reduzir os impactos ambientais causados pelo descarte incorreto desses materiais, promovendo a sustentabilidade e a conscientização da comunidade.
+            </p>
+
+            <p>
+           Por meio de parcerias com instituições públicas, privadas e organizações sociais, o projeto já arrecadou aproximadamente 1,5 tonelada de resíduos eletrônicos. Além de encaminhar materiais para reciclagem, o PECADE promove o reaproveitamento de equipamentos, como computadores, destinados a ações educativas, projetos sociais e atividades de ensino, pesquisa e extensão.
+            </p>
+
+
+          </article>
+          <!-- PESQUISA E EXTENSÃO -->
+
+        </div>
+
+      </section>
+
+      <!-- RELAÇÃO COM O MAPA -->
+      <section class="roots-connection">
+
+        <span class="roots-label">
+          Sustentabilidade na prática
+        </span>
+
+        <h2>
+          O próximo passo está mais perto
+          do que você imagina.
+        </h2>
+
+        <p>
+          Conhecer iniciativas ambientais é importante,
+          mas colocar esse conhecimento em prática
+          faz toda a diferença.
+        </p>
+
+        <p>
+          Por isso, estamos ampliando nosso mapa
+          de pontos de coleta para reunir informações
+          sobre locais de descarte adequado de resíduos
+          em Petrolina e no Vale do São Francisco,
+          com atenção especial à comunidade
+          do IFSertãoPE Campus Petrolina.
+        </p>
+
+        <a href="pontos-coleta.html" class="btn btn-primary">
+          Explorar pontos de coleta 
+        </a>
+
+      </section>
+
+      <p class="roots-note">
+        O Sustenta Velho Chico é um projeto acadêmico
+        desenvolvido por estudantes do IFSertãoPE
+        Campus Petrolina. A apresentação das iniciativas
+        nesta página não implica parceria institucional
+        formal com seus responsáveis.
+      </p>
+
+    </div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <div>
+      <strong>Sustenta Velho Chico</strong>
+      <p>
+        Educação, informação e sustentabilidade
+        no Vale do São Francisco.
+      </p>
+    </div>
+
+    <div>
+      <strong>Nossos contatos</strong>
+      <p>
+        ✉ contato@sustentavelhochico.com
+        <br>
+        ☎ (87) 00000-0000
+      </p>
+    </div>
+
+    <div>
+      <strong>Navegação</strong>
+      <p>
+        <a href="index.html">Início</a> ·
+        <a href="conteudos.html">Conteúdos</a> ·
+        <a href="pontos-coleta.html">Pontos de Coleta</a>
+      </p>
+    </div>
+
+    <div class="copyright">
+      © 2026 Sustenta Velho Chico.
+      Todos os direitos reservados.
+    </div>
+
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>
